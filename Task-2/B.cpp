@@ -6,7 +6,7 @@ int main()
     string word;
     cin>>word;
     bool check=true;
-    for(int i=0;i<word.length();i++){
+    for(int i=1;i<word.length();i++){
         if(islower(word[i])){
             check=false;
             break;
@@ -14,10 +14,13 @@ int main()
     }
     
     if(check){
-        for(int i=1;i<word.length();i++){
-            word[i]=tolower(word[i]);
+        for(int i=0;i<word.length();i++){
+            if(isupper(word[i])){
+                word[i]=tolower(word[i]);
+            }else{
+                word[i]=toupper(word[i]);
+            }
         }
-        word[0]=toupper(word[0]);
     }
     cout<<word;
 }
